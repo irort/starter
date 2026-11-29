@@ -1,11 +1,29 @@
 # 如何开始编写 ebuild 以及向 gentoo-zh overlay 发 PR
 
+## 0. 前提
+
+开始前请确保已具备以下环境:
+
+- 已安装 Gentoo Linux
+- 任意文本编辑器 (如 `app-editors/vim`)
+- `dev-vcs/git`、`dev-util/pkgcheck`、`dev-util/pkgdev`
+
+可选:
+
+- `dev-util/github-cli`
+
 ## 1. 在 GitHub 上 fork 仓库
 
 将 [gentoo-zh/overlay](https://github.com/gentoo-zh/overlay) fork 到你自己的账户下。
 
 > [!TIP]
 > 建议 fork 时把仓库重命名为 `gentoo-zh`, 与后续克隆目录保持一致。
+> 
+> 若已安装 `dev-util/github-cli`, 可执行:
+> ```bash
+> gh repo fork gentoo-zh/overlay --fork-name gentoo-zh --clone
+> ```
+> 该命令等价于在 GitHub 上 fork 并完成第 2 步的克隆。
 
 ## 2. 将 fork 仓库克隆到本地, 并添加新的 remote repo
 
@@ -39,7 +57,7 @@ cd <软件包类别>/<软件包名>
 vim foo-1.0.0.ebuild
 ```
 
-ebuild 模板：
+ebuild 模板:
 
 ```bash
 # Copyright 2026 Gentoo Authors
@@ -60,7 +78,7 @@ RDEPEND="${DEPEND}"
 BDEPEND=""
 ```
 
-各变量说明：
+各变量说明:
 
 | 变量 | 说明 |
 | --- | --- |
@@ -73,7 +91,7 @@ BDEPEND=""
 | `DEPEND` / `BDEPEND` | 见 https://devmanual.gentoo.org/general-concepts/dependencies/index.html#build-dependencies |
 | `RDEPEND` | 运行该软件所需的依赖项, 包含动态连接库以及相关解释器(对于解释型语言)等 |
 
-`SRC_URI` 如果文件名只有版本号, 需要使用 `->` 重命名文件, 例如：
+`SRC_URI` 如果文件名只有版本号, 需要使用 `->` 重命名文件, 例如:
 
 ```bash
 # 原始下载地址
@@ -92,7 +110,7 @@ SRC_URI="https://github.com/stalwartlabs/vandelay/archive/refs/tags/v{PV}.tar.gz
 > 看看同类别的同语言(或者使用相同 eclass)的软件包, 结合 AUR 上 PKGBUILD 的构建步骤和项目仓库 action file, 来决定这个软件包怎么写。
 > 如果你在编写 ebuild 时遇到困难, 欢迎与我们联系 https://gentoozh.org/channels/
 
-测试与安装：
+测试与安装:
 
 ```bash
 # 在编写 ebuild 后, 测试获取和解压上游源码包
@@ -105,7 +123,7 @@ ebuild foo-1.0.0.ebuild clean test install
 ebuild foo-1.0.0.ebuild clean install merge
 ```
 
-生成 metadata.xml：
+生成 metadata.xml:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -122,7 +140,7 @@ pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 </pkgmetadata>
 ```
 
-提交与检查：
+提交与检查:
 
 ```bash
 # 将当前目录加到暂存区
@@ -158,7 +176,7 @@ git push --set-upstream origin <新分支名>
 
 ## 7. 在 GitHub 上发起 Pull Request
 
-Pull Request 描述见 [gentoo-zh](https://github.com/gentoo-zh/overlay/blob/master/CONTRIBUTING.md#pull-request-%E6%8F%8F%E8%BF%B0)
+Pull Request 描述见 [CONTRIBUTING.md 的 PR 描述](https://github.com/gentoo-zh/overlay/blob/master/CONTRIBUTING.md#pull-request-%E6%8F%8F%E8%BF%B0)
 
 ## 8. 在 Pull Request 完成后, 切换回 master 分支并删除新分支
 
