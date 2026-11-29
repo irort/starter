@@ -136,13 +136,15 @@ pkgcheck scan --commits --net
 
 > [!NOTE]
 > 参考:
-> https://wiki.gentoo.org/wiki/Basic_guide_to_write_Gentoo_Ebuilds
-> https://devmanual.gentoo.org/quickstart/
+> - https://wiki.gentoo.org/wiki/Basic_guide_to_write_Gentoo_Ebuilds
+> - https://devmanual.gentoo.org/quickstart/
 >
-> 关于编写 ebuild 过程中的变量, 见 https://devmanual.gentoo.org/ebuild-writing/variables/index.html
-> 编写 ebuild 过程中可能会使用到的工具 https://devmanual.gentoo.org/ebuild-writing/using-eclasses/index.html
-> ebuild 阶段函数 https://devmanual.gentoo.org/ebuild-writing/functions/index.html
-> 编写 ebuild 开发手册目录 https://devmanual.gentoo.org/ebuild-writing/index.html
+> ---
+>
+> - 关于编写 ebuild 过程中的变量, 见 https://devmanual.gentoo.org/ebuild-writing/variables/index.html
+> - 编写 ebuild 过程中可能会使用到的工具 https://devmanual.gentoo.org/ebuild-writing/using-eclasses/index.html
+> - ebuild 阶段函数 https://devmanual.gentoo.org/ebuild-writing/functions/index.html
+> - 编写 ebuild 开发手册目录 https://devmanual.gentoo.org/ebuild-writing/index.html
 
 ## 6. 推送到自己仓库的新分支
 
