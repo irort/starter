@@ -80,7 +80,7 @@ SRC_URI="https://github.com/stalwartlabs/vandelay/archive/refs/tags/v{PV}.tar.gz
 
 > [!TIP]
 > 额外信息: 如果你想要填写该软件包的依赖, 可以在以下位置查找:
-> GitHub 项目仓库的 `README`, Arch User Repository 同名软件包的 PKGBUILD 的 `makedepends` 和 `depends` 部分,
+> GitHub 项目仓库的 `README`, [Arch User Repository](https://aur.archlinux.org/) 同名软件包的 PKGBUILD 的 `makedepends` 和 `depends` 部分,
 > 项目仓库 release 中的 `.deb` 包解压后 `control.tar.xz` 的 `control` 的 `Depends` 部分,
 > 使用 `ldd <软件包可执行文件路径>` 并使用 `equery b <ldd输出中的动态连接库路径>` (`equery` 来自 `app-portage/gentoolkit`)
 >
@@ -154,7 +154,7 @@ git push myself <新分支名>
 
 ## 7. 在 GitHub 上发起 Pull Request
 
-Pull Request 描述见 https://github.com/gentoo-zh/overlay/blob/master/CONTRIBUTING.md#pull-request-%E6%8F%8F%E8%BF%B0
+Pull Request 描述见 [gentoo-zh](https://github.com/gentoo-zh/overlay/blob/master/CONTRIBUTING.md#pull-request-%E6%8F%8F%E8%BF%B0)
 
 ## 8. 在 Pull Request 完成后, 切换回 master 分支并删除新分支
 
