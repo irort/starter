@@ -1,7 +1,11 @@
 # 如何开始编写 ebuild 以及向 gentoo-zh overlay 发 PR
 
-## 1. 在 GitHub 上 fork `https://github.com/gentoo-zh/overlay` 到自己账户下
-推荐 fork 时修改仓库名为 gentoo-zh
+## 1. 在 GitHub 上 fork 仓库
+
+将 [gentoo-zh/overlay](https://github.com/gentoo-zh/overlay) fork 到你自己的账户下。
+
+> [!TIP]
+> 建议 fork 时把仓库重命名为 `gentoo-zh`, 与后续克隆目录保持一致。
 
 ## 2. 将 fork 仓库克隆到本地, 并添加新的 remote repo
 
@@ -149,7 +153,7 @@ pkgcheck scan --commits --net
 ## 6. 推送到自己仓库的新分支
 
 ```bash
-git push origin <新分支名>
+git push --set-upstream origin <新分支名>
 ```
 
 ## 7. 在 GitHub 上发起 Pull Request
@@ -163,3 +167,10 @@ git checkout master
 git branch -D <新分支名>
 git push origin --delete <新分支名>
 ```
+
+## 9. 后续提交
+
+完成 fork 并保留本地 `gentoo-zh` 仓库后, 之后的贡献只需循环执行以下步骤:
+
+1. `cd` 进入本地 `gentoo-zh` 仓库
+2. 从第 3 步开始重复到第 8 步
