@@ -147,10 +147,8 @@ pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 git add -- .
 
 # 提交
-# 添加新软件包一般填写: 类别/软件包名: new package, add 版本号
-git commit -s
-# 或者
-pkgdev commit -s
+# pkgdev commit 会自动生成 commit message
+pkgdev commit --scan --signoff
 
 # 推送之前, 扫描当前软件包是否有 QA 问题
 pkgcheck scan --commits --net
